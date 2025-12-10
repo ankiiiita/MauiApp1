@@ -1,0 +1,68 @@
+﻿@page "/monkeys"
+
+<h2 style="text-align:center; margin-top:20px;">Monkey List</h2>
+
+@if (monkeys == null || monkeys.Count == 0)
+{
+    <p style="text-align:center; margin-top:20px;">No monkeys found</p>
+}
+else
+{
+    <div style="
+        display:flex; 
+        flex-wrap:wrap; 
+        justify-content:center; 
+        gap:20px; 
+        margin-top:30px;">
+        
+        @foreach (var monkey in monkeys)
+        {
+            <div style="
+                width:220px;
+                border:1px solid #ccc; 
+                border-radius:12px; 
+                padding:10px;
+                text-align:center;
+                box-shadow:2px 2px 8px rgba(0,0,0,0.15);">
+
+                <img src="@monkey.Image" 
+                     alt="@monkey.Name"
+                     style="width:100%; height:150px; object-fit:cover; border-radius:10px;" />
+
+                <h4 style="margin-top:10px;">@monkey.Name</h4>
+                <p>@monkey.Location</p>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    class Monkey
+    {
+        public string Name { get; set; }
+        public string Location { get; set; }
+        public string Image { get; set; }
+    }
+
+    List<Monkey> monkeys = new List<Monkey>
+    {
+        new Monkey
+        {
+            Name = "Baboon",
+            Location = "Africa & Asia",
+            Image = "images/Monkey.jpeg"
+        },
+        new Monkey
+        {
+            Name = "Capuchin Monkey",
+            Location = "Central & South America",
+            Image = "images/Monkey.jpeg"
+        },
+        new Monkey
+        {
+            Name = "Blue Monkey",
+            Location = "Central and East Africa",
+            Image = "images/Monkey.jpeg"
+        }
+    };
+}
